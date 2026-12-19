@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#03040a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cosmos">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Cosmos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+  "marked": "https://unpkg.com/marked@12.0.2/lib/marked.esm.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="labels"></div>
+<div id="tooltip" class="tooltip hidden"></div>
+
+<header class="brand glass">
+  <div class="logo"><span class="ring"></span>COSMOS</div>
+  <div class="stats" id="stats">charting the universe…</div>
+</header>
+
+<div class="search glass">
+  <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <input id="search" placeholder="Search the universe…  ( / )" autocomplete="off" spellcheck="false">
+  <div id="results" class="results hidden"></div>
+</div>
+
+<nav id="systems" class="systems glass"></nav>
+
+<aside id="panel" class="panel glass hidden">
+  <button class="close" id="panelClose" aria-label="Close">✕</button>
+  <div id="panelBody"></div>
+</aside>
+
+<div class="legend glass" id="legend">
+  <label><input type="checkbox" data-kind="link" checked><i style="--c:#ffd27a"></i>Links</label>
+  <label><input type="checkbox" data-kind="similar" checked><i style="--c:#5ee7ff"></i>Similar</label>
+  <label><input type="checkbox" data-kind="tag" checked><i style="--c:#b48cff"></i>Tags</label>
+  <label><input type="checkbox" data-kind="day" checked><i style="--c:#ff7ab6"></i>Same day</label>
+  <button id="pause" class="chip">⏸ Orbits</button>
+  <button id="home" class="chip">◎ Center</button>
+</div>
+
+<div class="fab-wrap">
+  <div id="fabMenu" class="fab-menu hidden">
+    <button data-act="note">📝 New note</button>
+    <button data-act="idea">💡 New idea</button>
+    <button data-act="upload">📷 Photo / video</button>
+    <button data-act="settings">⚙ Settings &amp; iPhone</button>
+  </div>
+  <button id="fab" class="fab" aria-label="Add">+</button>
+</div>
+<input id="file" type="file" accept="image/*,video/*" multiple hidden>
+
+<div id="modal" class="modal hidden">
+  <div class="sheet glass" id="sheet"></div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="intro" class="intro"><div><div class="intro-ring"></div><p>COSMOS</p></div></div>
+
+<script type="module" src="app.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>
