@@ -38,16 +38,16 @@ class ServerStore {
     return r.json();
   }
   async init() { return { ready: true }; }
-  graph(v) { return this.api('/api/graph' + (v ? `?v=${v}` : '')); }
-  note(id) { return this.api('/api/note?id=' + encodeURIComponent(id)); }
-  saveNote(p) { return this.api('/api/note', { method: 'POST', body: JSON.stringify(p) }); }
-  remove(id) { return this.api('/api/delete', { method: 'POST', body: JSON.stringify({ id }) }); }
-  settings() { return this.api('/api/settings'); }
+  graph(v) { return this.api('api/graph' + (v ? `?v=${v}` : '')); }
+  note(id) { return this.api('api/note?id=' + encodeURIComponent(id)); }
+  saveNote(p) { return this.api('api/note', { method: 'POST', body: JSON.stringify(p) }); }
+  remove(id) { return this.api('api/delete', { method: 'POST', body: JSON.stringify({ id }) }); }
+  settings() { return this.api('api/settings'); }
   upload(file, section, caption, onProgress) {
     const q = new URLSearchParams({ section, name: file.name, caption });
-    return xhrUpload('POST', '/api/upload?' + q, {}, file, onProgress);
+    return xhrUpload('POST', 'api/upload?' + q, {}, file, onProgress);
   }
-  async mediaUrl(item) { return '/vault/' + encPath(item.media); }
+  async mediaUrl(item) { return 'vault/' + encPath(item.media); }
 }
 
 // ------------------------------------------------------------------ Google Drive
@@ -249,7 +249,7 @@ class DriveStore {
 
 export async function createStore() {
   try {
-    const r = await fetch('/api/ping', { cache: 'no-store' });
+    const r = await fetch('api/ping', { cache: 'no-store' });
     if (r.ok && (await r.json()).cosmos) return new ServerStore();
   } catch { /* not served by the PC app */ }
   return new DriveStore();
